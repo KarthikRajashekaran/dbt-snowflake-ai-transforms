@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: usecase_weekly_ticket_themes
+    description: |
+      Combines CLASSIFY_TEXT() + SUMMARIZE() to produce a weekly digest of
+      support ticket themes. Classifies tickets into categories, groups them
+      by week, then summarizes each group to surface recurring themes.
+    columns:
+      - name: week_start
+        tests:
+          - not_null
+      - name: ticket_category
+        tests:
+          - not_null
+      - name: weekly_themes
+        tests:
+          - not_null
+
+  - name: usecase_semantic_search
+    description: |
+      Combines EMBED_TEXT_768() + VECTOR_COSINE_SIMILARITY() to demonstrate
+      semantic search. Embeds knowledge articles and sample queries, then
+      ranks articles by meaning-based relevance (not keyword matching).
+    columns:
+      - name: query_id
+        tests:
+          - not_null
+      - name: relevance_score
+        tests:
+          - not_null
+
+  - name: usecase_multilingual_insights
+    description: |
+      Combines TRANSLATE() + SENTIMENT() + COMPLETE() to analyze multilingual
+      feedback. Translates to English, scores sentiment, and generates
+      action items for negative feedback.
+    columns:
+      - name: feedback_id
+        tests:
+          - unique
+          - not_null
+      - name: english_text
+        tests:
+          - not_null
+      - name: sentiment_bucket
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['positive', 'negative', 'neutral']

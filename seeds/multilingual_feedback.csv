@@ -1,0 +1,11 @@
+feedback_id,customer_id,submitted_at,language,feedback_text
+F001,C201,2026-05-01 10:00:00,es,El proceso de registro fue muy confuso y tardé más de una hora en completarlo. La página se cargaba muy lento y tuve que empezar de nuevo dos veces. Necesitan mejorar la experiencia del usuario.
+F002,C202,2026-05-01 14:30:00,fr,Je suis très satisfait du service client. Mon problème a été résolu en moins de cinq minutes et le représentant était très professionnel et courtois. Bravo à votre équipe.
+F003,C203,2026-05-02 09:15:00,de,Die Prüfungsergebnisse kamen viel später als angekündigt. Wir haben drei Wochen gewartet statt der versprochenen zwei. Das hat unsere Universitätsbewerbung verzögert und großen Stress verursacht.
+F004,C204,2026-05-02 16:00:00,ja,模擬試験の質が非常に高く、本番の試験とほぼ同じ形式でした。特に数学セクションの解説が分かりやすくて助かりました。友達にもおすすめしています。
+F005,C205,2026-05-03 08:45:00,es,El programa de becas me cambió la vida. Sin esta ayuda financiera no habría podido tomar el examen. Ahora estoy aceptado en mi universidad soñada. Gracias por hacer la educación accesible.
+F006,C206,2026-05-03 11:20:00,fr,Application mobile terrible. Elle plante constamment pendant les tests pratiques et je perds ma progression. Jai signalé ce bug trois fois et rien na été corrigé. Très décevant.
+F007,C207,2026-05-04 13:00:00,de,Die neuen Übungsmaterialien für Physik sind ausgezeichnet. Die interaktiven Simulationen helfen wirklich beim Verständnis komplexer Konzepte. Bitte mehr davon für andere Fächer.
+F008,C208,2026-05-05 10:30:00,ja,カスタマーサポートに三回電話しましたが、毎回違う答えをもらいました。スコアの送付状況について正確な情報が欲しいです。対応を統一してください。
+F009,C209,2026-05-06 15:00:00,es,La función de seguimiento de progreso es fantástica. Puedo ver exactamente dónde necesito mejorar y los ejercicios personalizados son muy efectivos. Mi puntuación subió 200 puntos en tres meses.
+F010,C210,2026-05-07 09:00:00,fr,Pourquoi faut-il payer pour envoyer les résultats à chaque université? Cest un service qui devrait être inclus dans le prix de lexamen. Les étudiants sont déjà sous pression financière.

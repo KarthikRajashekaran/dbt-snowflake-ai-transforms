@@ -1,0 +1,30 @@
+name: 'dbt_snowflake_ai_transforms'
+version: '1.0.0'
+
+profile: 'dbt_snowflake_ai_transforms'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  dbt_snowflake_ai_transforms:
+
+models:
+  dbt_snowflake_ai_transforms:
+    1_source:
+      +materialized: ephemeral
+    2_staging:
+      +materialized: view
+    3_examples:
+      +materialized: table
+      +tags: ['cortex_example']
+    4_use_cases:
+      +materialized: table
+      +tags: ['use_case']

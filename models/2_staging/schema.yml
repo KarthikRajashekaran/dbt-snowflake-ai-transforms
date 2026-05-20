@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_tickets
+    description: "Cleaned support tickets from the raw seed data"
+    columns:
+      - name: ticket_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_reviews
+    description: "Cleaned product reviews from the raw seed data"
+    columns:
+      - name: review_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_calls
+    description: "Cleaned call center notes from the raw seed data"
+    columns:
+      - name: note_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_feedback_multilingual
+    description: "Multilingual customer feedback in Spanish, French, German, and Japanese"
+    columns:
+      - name: feedback_id
+        tests:
+          - unique
+          - not_null
+      - name: language
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['es', 'fr', 'de', 'ja']
+
+  - name: stg_articles
+    description: "Knowledge base articles for embedding and semantic search demos"
+    columns:
+      - name: article_id
+        tests:
+          - unique
+          - not_null

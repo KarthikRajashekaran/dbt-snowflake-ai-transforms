@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: ex_sentiment__ticket_scoring
+    description: |
+      Demonstrates SNOWFLAKE.CORTEX.SENTIMENT() — scores text on a scale
+      from -1 (very negative) to +1 (very positive). Buckets results into
+      positive, neutral, or negative categories.
+    columns:
+      - name: ticket_id
+        tests:
+          - unique
+          - not_null
+      - name: sentiment_score
+        tests:
+          - not_null
+      - name: sentiment_bucket
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['positive', 'negative', 'neutral']
+
+  - name: ex_classify__ticket_categorization
+    description: |
+      Demonstrates SNOWFLAKE.CORTEX.CLASSIFY_TEXT() — classifies text into
+      one of your predefined categories. No training data needed.
+    columns:
+      - name: ticket_id
+        tests:
+          - unique
+          - not_null
+      - name: ticket_category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Billing Issue', 'Technical Support', 'Feature Request', 'Account Access', 'General Inquiry']
+
+  - name: ex_extract__call_note_parsing
+    description: |
+      Demonstrates SNOWFLAKE.CORTEX.EXTRACT_ANSWER() — asks questions against
+      unstructured text to pull out specific information like names, issues,
+      and resolutions.
+    columns:
+      - name: note_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_name
+        tests:
+          - not_null
+
+  - name: ex_complete__review_analysis
+    description: |
+      Demonstrates SNOWFLAKE.CORTEX.COMPLETE() — uses an LLM to analyze
+      reviews and return structured JSON with fields like urgency, sentiment,
+      complaints, and whether a refund is requested.
+    columns:
+      - name: review_id
+        tests:
+          - unique
+          - not_null
+      - name: urgency
+        tests:
+          - accepted_values:
+              values: ['high', 'medium', 'low']
+
+  - name: ex_summarize__ticket_digest
+    description: |
+      Demonstrates SNOWFLAKE.CORTEX.SUMMARIZE() — generates concise summaries
+      of longer text. Applied to support tickets to create quick-read digests.
+    columns:
+      - name: ticket_id
+        tests:
+          - unique
+          - not_null
+      - name: summary
+        tests:
+          - not_null
+
+  - name: ex_translate__feedback_to_english
+    description: |
+      Demonstrates SNOWFLAKE.CORTEX.TRANSLATE() — translates text between
+      languages. Converts multilingual feedback (Spanish, French, German,
+      Japanese) into English for unified analysis.
+    columns:
+      - name: feedback_id
+        tests:
+          - unique
+          - not_null
+      - name: translated_to_english
+        tests:
+          - not_null
+
+  - name: ex_embed__article_vectors
+    description: |
+      Demonstrates SNOWFLAKE.CORTEX.EMBED_TEXT_768() — converts text into
+      768-dimensional vector embeddings that capture semantic meaning.
+      These vectors enable similarity search and clustering.
+    columns:
+      - name: article_id
+        tests:
+          - unique
+          - not_null
+      - name: content_embedding
+        tests:
+          - not_null

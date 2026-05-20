@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw_seeds
+    description: |
+      Raw seed data loaded via `dbt seed`. These CSV files serve as the
+      source data for all Cortex AI function examples in this project.
+      
+      Note: Seeds are loaded using dbt's ref() function directly, so these
+      source definitions serve as documentation of the raw data layer.
+    schema: "{{ target.schema }}"
+    tables:
+      - name: support_tickets
+        description: "20 customer support tickets with subject and body text"
+
+      - name: product_reviews
+        description: "12 product reviews across multiple products"
+
+      - name: call_notes
+        description: "10 call center agent notes with unstructured text"
+
+      - name: multilingual_feedback
+        description: "10 customer feedback entries in Spanish, French, German, and Japanese"
+
+      - name: knowledge_articles
+        description: "8 knowledge-base articles for embedding and semantic search"
