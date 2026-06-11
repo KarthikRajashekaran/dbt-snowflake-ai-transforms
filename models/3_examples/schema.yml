@@ -1,6 +1,31 @@
 version: 2
 
 models:
+  - name: sem_ticket_sentiment
+    description: |
+      Semantic view aggregating Cortex sentiment scores by day, sentiment bucket,
+      and customer. Exposes total_tickets, avg_sentiment_score, and
+      pct_positive_tickets as pre-computed metrics for BI consumption.
+    columns:
+      - name: created_date
+        tests:
+          - not_null
+      - name: sentiment_bucket
+        tests:
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: total_tickets
+        tests:
+          - not_null
+      - name: avg_sentiment_score
+        tests:
+          - not_null
+      - name: pct_positive_tickets
+        tests:
+          - not_null
+
   - name: ex_sentiment__ticket_scoring
     description: |
       Demonstrates SNOWFLAKE.CORTEX.SENTIMENT() — scores text on a scale
